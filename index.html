@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Allen &amp; Co – Check-in</title>
+<meta name="apple-mobile-web-app-title" content="Allen & Co Check-in">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Allen &amp; Co">
+<meta property="og:title" content="Allen &amp; Co – Guest registration · Đăng ký lưu trú">
+<meta property="og:description" content="Guest details and room services · Thông tin khách và dịch vụ phòng">
+<style>
+html,body{height:100%;margin:0}
+body{background:#002349;color:#fff;font:15px/1.6 Arial,Helvetica,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+.hop{max-width:420px;padding:28px 22px}
+.ten{font:600 12px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#bd9042;margin-bottom:14px}
+p{margin:0 0 10px}
+.mo{color:#c9d2de;font-size:13.5px}
+a{color:#fff}
+</style>
+</head>
+<body>
+<div class="hop">
+  <div class="ten">Allen &amp; Co</div>
+  <p id="chu">Opening the registration page…<br>Đang mở trang đăng ký…</p>
+  <p class="mo" id="phu"></p>
+</div>
+<script>
+/* Trang cửa của link ngắn checkin.allen-and-company.com: chỉ chuyển tiếp sang trang đăng ký lưu trú (Apps Script, hệ thống 09.1).
+   Không chứa danh sách căn hay mã bảo vệ; mã căn và mã bảo vệ nằm trong link gửi cho từng khách. */
+(function(){
+  var GOC = 'https://script.google.com/macros/s/AKfycbzbFOjN0jbAkM-wcurUVii0qHc_4ya5FnoawZ1CsygfdmLm3P7TroCLsCLtsIlTjENFxA/exec';
+  var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  function lay(a, b){ return (q.get(a) || q.get(b) || h.get(a) || h.get(b) || '').trim(); }
+  var can = lay('c', 'can'), k = lay('k', 'k'), l = lay('l', 'lang').toLowerCase();
+  var ok = /^[A-Za-z0-9.]{3,16}$/.test(can) && /^[A-Za-z0-9]{4,24}$/.test(k);
+  if (ok) { location.replace(GOC + '?can=' + encodeURIComponent(can) + '&k=' + encodeURIComponent(k) + '&lang=' + (l === 'en' ? 'en' : 'vi')); return; }
+  document.getElementById('chu').innerHTML = 'This link is incomplete.<br>Link này chưa đầy đủ.';
+  document.getElementById('phu').innerHTML = 'Please open the full link sent by Allen &amp; Co, or ask us to send it again.<br>Quý khách vui lòng mở đúng link Allen &amp; Co đã gửi, hoặc nhắn chúng tôi gửi lại.';
+})();
+</script>
+<noscript><p>Please enable JavaScript to continue · Vui lòng bật JavaScript để tiếp tục.</p></noscript>
+</body>
+</html>
